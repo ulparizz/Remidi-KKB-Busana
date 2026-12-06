@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remidi Konsentrasi Keahlian Busana - Kelas XI DPB 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        atelier: {
+                            bg: '#FAF7F2',
+                            card: '#FFFFFF',
+                            cream: '#F3ECE1',
+                            sand: '#E4D8C5',
+                            mocha: '#785A46',
+                            espresso: '#3B2B20',
+                            terracotta: '#B85D43',
+                            sage: '#4A6B5D',
+                            muted: '#7D7066'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Latar belakang pola kertas milimeter/drafting busana halus */
+        .pattern-grid {
+            background-color: #FAF7F2;
+            background-image: 
+                linear-gradient(to right, rgba(120, 90, 70, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(120, 90, 70, 0.06) 1px, transparent 1px),
+                linear-gradient(to right, rgba(120, 90, 70, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(120, 90, 70, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+        }
+
+        /* Garis jahitan putus-putus dekoratif */
+        .stitch-border {
+            border: 1.5px dashed #CBBBA4;
+        }
+
+        /* Animasi transisi halus */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar untuk panel nomor soal */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3ECE1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBBBA4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #785A46;
+        }
+
+        /* Pengaturan khusus saat mencetak laporan */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+            }
+            .print-full {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+        }
+    </style>
+</head>
+<body class="pattern-grid text-atelier-espresso min-h-screen flex flex-col selection:bg-atelier-mocha selection:text-white">
+
+    <!-- Header Utama -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-atelier-sand sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-atelier-espresso text-atelier-bg flex items-center justify-center shadow-sm flex-shrink-0">
+                    <i class="fa-solid fa-scissors text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-base sm:text-lg md:text-xl tracking-tight text-atelier-espresso leading-none">
+                        Remidi Konsentrasi Keahlian Busana
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-atelier-muted mt-0.5">Kelas XI DPB 2 • Analisis Pola Kemeja</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Tombol Akses Menu Guru di Header -->
+                <button type="button" id="btn-open-teacher-nav"
+                    class="px-3 py-1.5 rounded-full bg-atelier-cream hover:bg-atelier-sand/70 text-atelier-espresso border border-atelier-sand text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-chalkboard-user text-atelier-mocha"></i>
+                    <span class="hidden sm:inline">Menu Guru</span>
+                    <span class="sm:hidden">Guru</span>
+                </button>
+
+                <!-- Info Peserta Aktif (Muncul setelah Login) -->
+                <div id="header-user-info" class="hidden items-center gap-2.5 bg-atelier-cream px-3 py-1.5 rounded-full border border-atelier-sand">
+                    <div class="w-7 h-7 rounded-full bg-atelier-mocha text-white flex items-center justify-center text-xs font-bold" id="header-avatar">
+                        P
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs font-bold text-atelier-espresso leading-tight max-w-[110px] sm:max-w-[160px] truncate" id="header-user-name">Murid</p>
+                        <p class="text-[10px] text-atelier-muted leading-tight" id="header-user-class">XI DPB 2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="flex-grow flex flex-col justify-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- ========================================================= -->
+        <!-- 1. LAYAR LOGIN MURID & AKSES MENU GURU                    -->
+        <!-- ========================================================= -->
+        <section id="login-screen" class="max-w-xl w-full mx-auto fade-in">
+            <!-- Tab Switcher: Murid vs Guru -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-atelier-cream rounded-2xl border border-atelier-sand mb-4">
+                <button type="button" id="tab-student-login"
+                    class="py-2.5 px-4 rounded-xl bg-atelier-espresso text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Login Murid (XI DPB 2)</span>
+                </button>
+                <button type="button" id="tab-teacher-login"
+                    class="py-2.5 px-4 rounded-xl text-atelier-espresso hover:bg-white/60 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Menu Guru (Rekap Nilai)</span>
+                </button>
+            </div>
+
+            <!-- Kartu Login Murid -->
+            <div id="student-login-card" class="bg-white rounded-3xl shadow-xl shadow-atelier-espresso/5 border border-atelier-sand overflow-hidden">
+                <!-- Banner Visual Atas -->
+                <div class="bg-atelier-espresso text-atelier-bg p-6 sm:p-8 relative overflow-hidden">
+                    <!-- Ornamen SVG Pola Kemeja -->
+                    <svg class="absolute -right-6 -bottom-6 w-44 h-44 text-white/10 pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M60 30 L85 20 L115 20 L140 30 L175 55 L155 85 L140 75 L140 175 L60 175 L60 75 L45 85 L25 55 Z" />
+                        <path d="M85 20 Q100 42 115 20" />
+                        <line x1="100" y1="35" x2="100" y2="175" stroke-dasharray="4 4" />
+                        <rect x="112" y="75" width="20" height="24" rx="2" />
+                    </svg>
+
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-atelier-mocha/60 text-atelier-cream text-xs font-semibold mb-3 border border-white/15">
+                        <i class="fa-solid fa-ruler-combined"></i> Kelas XI DPB 2 • KKM: 75
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">
+                        Remidi Konsentrasi Keahlian Busana
+                    </h2>
+                    <p class="text-atelier-sand text-sm mt-2 leading-relaxed">
+                        Materi Evaluasi: <strong>Analisis Pola Kemeja</strong>. Silakan isi identitas lengkap Anda sebelum memulai 40 soal evaluasi.
+                    </p>
+                </div>
+
+                <!-- Form Login Murid -->
+                <form id="login-form" class="p-6 sm:p-8 space-y-5">
+                    <!-- Kotak Pesan Validasi -->
+                    <div id="login-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-exclamation text-base"></i>
+                        <span id="login-error-text">Harap lengkapi Nama Lengkap dan Nomor Absen Anda.</span>
+                    </div>
+
+                    <div>
+                        <label for="student-name" class="block text-sm font-semibold text-atelier-espresso mb-1.5">
+                            Nama Lengkap Murid <span class="text-atelier-terracotta">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-atelier-muted">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="student-name" placeholder="Contoh: Rania Putri Maharani" autocomplete="name"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl bg-atelier-bg border border-atelier-sand focus:border-atelier-mocha focus:ring-2 focus:ring-atelier-mocha/20 outline-none transition text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="student-absen" class="block text-sm font-semibold text-atelier-espresso mb-1.5">
+                                Nomor Absen <span class="text-atelier-terracotta">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-atelier-muted">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                </span>
+                                <input type="number" id="student-absen" min="1" max="50" placeholder="Contoh: 14"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-atelier-bg border border-atelier-sand focus:border-atelier-mocha focus:ring-2 focus:ring-atelier-mocha/20 outline-none transition text-sm font-medium">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="student-class" class="block text-sm font-semibold text-atelier-espresso mb-1.5">
+                                Kelas
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-atelier-muted">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </span>
+                                <input type="text" id="student-class" value="XI DPB 2" readonly
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-atelier-cream/80 border border-atelier-sand text-atelier-espresso font-bold text-sm cursor-not-allowed">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Kisi-Kisi -->
+                    <div class="bg-atelier-cream/70 rounded-2xl p-4 stitch-border space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-semibold text-atelier-mocha uppercase tracking-wider">
+                            <span>Kisi-Kisi Remidi Busana</span>
+                            <span>40 Butir Soal</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-atelier-espresso">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-atelier-sage"></i>
+                                <span>Anatomi & Komponen</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-atelier-sage"></i>
+                                <span>Ukuran & Konstruksi</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-atelier-sage"></i>
+                                <span>Pecah Pola & Kampuh</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-atelier-sage"></i>
+                                <span>Analisis Cacat Pas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-atelier-espresso hover:bg-atelier-mocha text-white font-semibold text-sm sm:text-base shadow-lg shadow-atelier-espresso/15 transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.99]">
+                        <span>Mulai Mengerjakan Remidi</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Kartu Login Guru (PIN Akses) -->
+            <div id="teacher-login-card" class="hidden bg-white rounded-3xl shadow-xl shadow-atelier-espresso/5 border border-atelier-sand overflow-hidden fade-in">
+                <div class="bg-atelier-mocha text-white p-6 sm:p-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-atelier-cream text-xs font-semibold mb-3">
+                        <i class="fa-solid fa-lock"></i> Portal Pemantauan Guru
+                    </span>
+                    <h2 class="font-serif text-2xl font-bold">
+                        Monitoring Hasil Remidi XI DPB 2
+                    </h2>
+                    <p class="text-atelier-cream/90 text-sm mt-1.5 leading-relaxed">
+                        Masukkan PIN akses guru untuk melihat rekapitulasi nilai real-time, status ketuntasan (KKM 75), serta analisis jawaban tiap murid.
+                    </p>
+                </div>
+
+                <form id="teacher-pin-form" class="p-6 sm:p-8 space-y-5">
+                    <div id="teacher-pin-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>PIN Guru salah. Gunakan PIN default: <strong>1234</strong></span>
+                    </div>
+
+                    <div>
+                        <label for="teacher-pin-input" class="block text-sm font-semibold text-atelier-espresso mb-1.5">
+                            PIN Akses Guru
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-atelier-muted">
+                                <i class="fa-solid fa-key"></i>
+                            </span>
+                            <input type="password" id="teacher-pin-input" maxlength="8" placeholder="Masukkan PIN Guru (Default: 1234)"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl bg-atelier-bg border border-atelier-sand focus:border-atelier-mocha focus:ring-2 focus:ring-atelier-mocha/20 outline-none transition text-sm font-bold tracking-widest">
+                        </div>
+                        <p class="text-xs text-atelier-muted mt-2">
+                            <i class="fa-solid fa-circle-info mr-1 text-atelier-mocha"></i> Petunjuk PIN Guru: <strong>1234</strong>
+                        </p>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-atelier-espresso hover:bg-atelier-mocha text-white font-semibold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Masuk ke Dashboard Guru</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. LAYAR KUIS INTERAKTIF                                  -->
+        <!-- ========================================================= -->
+        <section id="quiz-screen" class="hidden fade-in">
+            <!-- Bar Progres Atas -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-atelier-sand shadow-sm mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-lg bg-atelier-espresso text-white text-xs font-bold" id="question-badge">
+                            Soal 1 / 40
+                        </span>
+                        <span class="px-3 py-1 rounded-lg bg-atelier-cream text-atelier-mocha text-xs font-semibold border border-atelier-sand" id="question-category">
+                            Anatomi Pola Kemeja
+                        </span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-atelier-muted">
+                        Terjawab: <span id="answered-count" class="font-bold text-atelier-espresso">0</span> dari <span class="font-bold text-atelier-espresso">40</span> soal
+                    </div>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-atelier-cream rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-atelier-sage transition-all duration-300 rounded-full" style="width: 2.5%;"></div>
+                </div>
+            </div>
+
+            <!-- Grid Utama: Kolom Soal (Kiri/Atas) & Peta Navigasi (Kanan/Bawah) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Kartu Soal & Pilihan Jawaban -->
+                <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-atelier-sand shadow-sm flex flex-col justify-between min-h-[430px]">
+                    <div>
+                        <!-- Pertanyaan -->
+                        <div class="mb-6">
+                            <p class="text-xs font-bold uppercase tracking-wider text-atelier-mocha mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-compass-drafting"></i> Analisis Studi Kasus & Teknis
+                            </p>
+                            <h3 id="question-text" class="text-base sm:text-lg md:text-xl font-semibold text-atelier-espresso leading-relaxed">
+                                Memuat pertanyaan...
+                            </h3>
+                        </div>
+
+                        <!-- Opsi Jawaban A, B, C, D, E -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- Diisi melalui JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Navigasi Bawah Kartu Soal -->
+                    <div class="mt-8 pt-5 border-t border-atelier-sand/70 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" id="btn-prev"
+                            class="px-4 py-2.5 rounded-xl border border-atelier-sand bg-atelier-bg hover:bg-atelier-cream text-atelier-espresso font-semibold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button type="button" id="btn-flag"
+                            class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-regular fa-flag" id="flag-icon"></i>
+                            <span id="flag-text">Tandai Ragu-ragu</span>
+                        </button>
+
+                        <button type="button" id="btn-next"
+                            class="px-5 py-2.5 rounded-xl bg-atelier-espresso hover:bg-atelier-mocha text-white font-semibold text-sm transition flex items-center gap-2 shadow-sm cursor-pointer">
+                            <span id="btn-next-text">Selanjutnya</span>
+                            <i class="fa-solid fa-chevron-right text-xs" id="btn-next-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Peta Navigasi Nomor Soal (1-40) -->
+                <div class="lg:col-span-4 bg-white rounded-3xl p-5 sm:p-6 border border-atelier-sand shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-serif font-bold text-base text-atelier-espresso">Navigasi Nomor Soal</h4>
+                        <span class="text-xs text-atelier-muted">Klik nomor untuk lompat</span>
+                    </div>
+
+                    <!-- Legenda Status -->
+                    <div class="grid grid-cols-3 gap-1.5 text-[11px] mb-4 bg-atelier-bg p-2.5 rounded-xl border border-atelier-sand/60">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-atelier-sage inline-block"></span>
+                            <span>Dijawab</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>
+                            <span>Ragu-ragu</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-atelier-cream border border-atelier-sand inline-block"></span>
+                            <span>Kosong</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid 40 Tombol -->
+                    <div id="question-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[290px] overflow-y-auto pr-1">
+                        <!-- Diisi melalui JavaScript -->
+                    </div>
+
+                    <!-- Tombol Selesai Kuis -->
+                    <div class="mt-5 pt-4 border-t border-atelier-sand/70">
+                        <button type="button" id="btn-submit-quiz"
+                            class="w-full py-3 px-4 rounded-xl bg-atelier-terracotta hover:bg-[#a14d35] text-white font-bold text-sm shadow-md shadow-atelier-terracotta/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Selesai & Lihat Nilai Akhir</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. MODAL KONFIRMASI PENGUMPULAN (PENGGANTI CONFIRM())     -->
+        <!-- ========================================================= -->
+        <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-atelier-espresso/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-atelier-sand shadow-2xl fade-in">
+                <div class="w-12 h-12 rounded-2xl bg-atelier-cream text-atelier-mocha flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-atelier-espresso">Kumpulkan Jawaban Evaluasi?</h3>
+                <p id="modal-summary-text" class="text-sm text-atelier-muted mt-2 leading-relaxed">
+                    Pastikan seluruh jawaban Anda telah diperiksa dengan teliti.
+                </p>
+                <div class="mt-6 flex items-center justify-end gap-3">
+                    <button type="button" id="btn-cancel-submit"
+                        class="px-4 py-2.5 rounded-xl border border-atelier-sand bg-atelier-bg hover:bg-atelier-cream text-atelier-espresso font-semibold text-sm transition cursor-pointer">
+                        Periksa Kembali
+                    </button>
+                    <button type="button" id="btn-confirm-submit"
+                        class="px-5 py-2.5 rounded-xl bg-atelier-sage hover:bg-[#3b574b] text-white font-semibold text-sm shadow-md transition cursor-pointer">
+                        Ya, Hitung Nilai Saya
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 4. LAYAR HASIL & PEMBAHASAN LENGKAP (40 SOAL)             -->
+        <!-- ========================================================= -->
+        <section id="result-screen" class="hidden fade-in space-y-8">
+            <!-- Kartu Ringkasan Skor & Sertifikat Nilai -->
+            <div class="bg-white rounded-3xl border border-atelier-sand shadow-lg overflow-hidden print-full">
+                <div class="bg-atelier-espresso text-atelier-bg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-atelier-sand text-xs font-semibold">
+                                <i class="fa-solid fa-award"></i> Laporan Hasil Remidi Konsentrasi Keahlian Busana
+                            </span>
+                            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Tersimpan ke Rekap Guru
+                            </span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold" id="result-student-name">Nama Murid</h2>
+                        <p class="text-atelier-sand text-sm mt-1" id="result-student-meta">No. Absen • Kelas XI DPB 2 • Tanggal</p>
+                    </div>
+
+                    <!-- Kotak Nilai Real -->
+                    <div class="bg-white text-atelier-espresso rounded-2xl p-5 sm:px-7 text-center shadow-inner min-w-[190px]">
+                        <p class="text-xs font-bold uppercase tracking-wider text-atelier-muted">Skor Akhir (Skala 100)</p>
+                        <div class="font-serif text-4xl sm:text-5xl font-bold text-atelier-espresso my-1" id="result-score">
+                            0
+                        </div>
+                        <span id="result-predicate" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-atelier-cream text-atelier-mocha">
+                            Predikat
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Statistik Rinci -->
+                <div class="p-6 sm:p-8 bg-atelier-bg/50">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-atelier-sand">
+                            <p class="text-xs text-atelier-muted font-medium">Total Soal</p>
+                            <p class="text-2xl font-bold text-atelier-espresso mt-1">40</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-emerald-200">
+                            <p class="text-xs text-emerald-700 font-medium">Jawaban Benar</p>
+                            <p class="text-2xl font-bold text-emerald-700 mt-1" id="stat-correct">0</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-rose-200">
+                            <p class="text-xs text-rose-700 font-medium">Jawaban Salah</p>
+                            <p class="text-2xl font-bold text-rose-700 mt-1" id="stat-wrong">0</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-amber-200">
+                            <p class="text-xs text-amber-700 font-medium">Tidak Dijawab</p>
+                            <p class="text-2xl font-bold text-amber-700 mt-1" id="stat-unanswered">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Analisis Penguasaan Per Kategori -->
+                    <div class="mt-6 bg-white p-5 rounded-2xl border border-atelier-sand">
+                        <h4 class="font-serif font-bold text-base text-atelier-espresso mb-3">Profil Penguasaan Materi Analisis Pola</h4>
+                        <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 no-print">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="filterReview('all')" data-filter="all"
+                                class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-atelier-espresso text-white cursor-pointer transition">
+                                Semua Soal (40)
+                            </button>
+                            <button type="button" onclick="filterReview('correct')" data-filter="correct"
+                                class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-atelier-sand text-atelier-espresso hover:bg-atelier-cream cursor-pointer transition">
+                                Benar (<span id="filter-correct-count">0</span>)
+                            </button>
+                            <button type="button" onclick="filterReview('wrong')" data-filter="wrong"
+                                class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-atelier-sand text-atelier-espresso hover:bg-atelier-cream cursor-pointer transition">
+                                Salah / Kosong (<span id="filter-wrong-count">0</span>)
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="window.print()"
+                                class="px-4 py-2.5 rounded-xl border border-atelier-sand bg-white hover:bg-atelier-cream text-atelier-espresso font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-print"></i>
+                                <span>Cetak / Simpan PDF</span>
+                            </button>
+                            <button type="button" id="btn-back-home-from-result"
+                                class="px-4 py-2.5 rounded-xl border border-atelier-sand bg-atelier-cream hover:bg-atelier-sand/60 text-atelier-espresso font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-house"></i>
+                                <span>Beranda / Menu Guru</span>
+                            </button>
+                            <button type="button" id="btn-restart"
+                                class="px-4 py-2.5 rounded-xl bg-atelier-mocha hover:bg-atelier-espresso text-white font-semibold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm cursor-pointer">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>Ulangi Remidi</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Lengkap 40 Soal, Jawaban Peserta, Kunci, & Pembahasan -->
+            <div class="space-y-4">
+                <h3 class="font-serif text-xl font-bold text-atelier-espresso px-1">
+                    Lembar Koreksi & Pembahasan Detail
+                </h3>
+                <div id="review-list" class="space-y-4">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. DASHBOARD / PORTAL GURU PEMANTAUAN HASIL MURID         -->
+        <!-- ========================================================= -->
+        <section id="teacher-dashboard" class="hidden fade-in space-y-6">
+            <!-- Header Dashboard Guru -->
+            <div class="bg-atelier-espresso text-atelier-bg rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4 print-full">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-atelier-cream text-xs font-semibold">
+                            <i class="fa-solid fa-chalkboard-user"></i> Portal Monitoring Guru
+                        </span>
+                        <span id="cloud-live-indicator" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Sinkronisasi Real-Time Aktif
+                        </span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold">
+                        Rekap Nilai Remidi Kelas XI DPB 2
+                    </h2>
+                    <p class="text-atelier-sand text-sm mt-1">
+                        Konsentrasi Keahlian Busana • Materi: Analisis Pola Kemeja (40 Soal • KKM 75)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 no-print">
+                    <button type="button" id="btn-teacher-logout"
+                        class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer border border-white/15">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Kembali ke Halaman Murid</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Statistik Kelas XI DPB 2 -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-atelier-sand shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-semibold text-atelier-muted uppercase">Total Murid Mengerjakan</p>
+                        <span class="w-8 h-8 rounded-lg bg-atelier-cream text-atelier-mocha flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-users"></i>
+                        </span>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-bold text-atelier-espresso mt-2" id="td-total-students">0</p>
+                    <p class="text-[11px] text-atelier-muted mt-1">Peserta Kelas XI DPB 2</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-atelier-sand shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-semibold text-atelier-muted uppercase">Rata-Rata Nilai Kelas</p>
+                        <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </span>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-bold text-atelier-espresso mt-2" id="td-avg-score">0</p>
+                    <p class="text-[11px] text-atelier-muted mt-1">Skala penilaian 0 – 100</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-atelier-sand shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-semibold text-atelier-muted uppercase">Nilai Tertinggi</p>
+                        <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-trophy"></i>
+                        </span>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-bold text-atelier-espresso mt-2" id="td-max-score">0</p>
+                    <p class="text-[11px] text-atelier-muted mt-1 truncate" id="td-top-student">Belum ada data</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-semibold text-emerald-700 uppercase">Tuntas (KKM ≥ 75)</p>
+                        <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-2" id="td-passed-count">0</p>
+                    <p class="text-[11px] text-emerald-700/80 mt-1" id="td-unpassed-info">Belum tuntas: 0 murid</p>
+                </div>
+            </div>
+
+            <!-- Panel Kontrol Pencarian, Filter & Ekspor -->
+            <div class="bg-white rounded-3xl border border-atelier-sand shadow-sm overflow-hidden print-full">
+                <div class="p-5 sm:p-6 border-b border-atelier-sand/70 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+                    <!-- Pencarian & Filter Status -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-grow">
+                        <div class="relative flex-grow max-w-md">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-atelier-muted">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input type="text" id="td-search-input" placeholder="Cari nama murid atau nomor absen..."
+                                class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-atelier-bg border border-atelier-sand focus:border-atelier-mocha outline-none text-xs sm:text-sm">
+                        </div>
+
+                        <select id="td-status-filter"
+                            class="px-3.5 py-2.5 rounded-xl bg-atelier-bg border border-atelier-sand focus:border-atelier-mocha outline-none text-xs sm:text-sm font-semibold text-atelier-espresso cursor-pointer">
+                            <option value="all">Semua Status</option>
+                            <option value="passed">Tuntas (≥ 75)</option>
+                            <option value="failed">Belum Tuntas (&lt; 75)</option>
+                        </select>
+                    </div>
+
+                    <!-- Tombol Ekspor, Cetak & Reset -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btn-export-csv"
+                            class="px-3.5 py-2.5 rounded-xl bg-atelier-sage hover:bg-[#3b574b] text-white font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span>Ekspor Excel / CSV</span>
+                        </button>
+                        <button type="button" onclick="window.print()"
+                            class="px-3.5 py-2.5 rounded-xl bg-atelier-cream hover:bg-atelier-sand/70 text-atelier-espresso border border-atelier-sand font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Cetak Rekap</span>
+                        </button>
+                        <button type="button" id="btn-open-clear-modal"
+                            class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabel Rekapitulasi Nilai Murid -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-atelier-cream/80 border-b border-atelier-sand text-[11px] sm:text-xs font-bold uppercase tracking-wider text-atelier-mocha">
+                                <th class="py-3.5 px-4 text-center w-20">Absen</th>
+                                <th class="py-3.5 px-4">Nama Lengkap Murid</th>
+                                <th class="py-3.5 px-4 hidden md:table-cell">Waktu Selesai</th>
+                                <th class="py-3.5 px-4 text-center">Benar / Salah</th>
+                                <th class="py-3.5 px-4 text-center">Nilai Akhir</th>
+                                <th class="py-3.5 px-4 text-center">Status (KKM 75)</th>
+                                <th class="py-3.5 px-4 text-center no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="td-table-body" class="divide-y divide-atelier-sand/60 text-xs sm:text-sm">
+                            <!-- Diisi via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- State Kosong jika belum ada murid mengerjakan -->
+                <div id="td-empty-state" class="hidden p-10 text-center space-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-atelier-cream text-atelier-mocha flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h4 class="font-serif font-bold text-lg text-atelier-espresso">Belum Ada Data Pengerjaan Murid</h4>
+                    <p class="text-xs sm:text-sm text-atelier-muted max-w-md mx-auto">
+                        Hasil pengerjaan murid kelas XI DPB 2 akan muncul secara otomatis di tabel ini segera setelah murid menyelesaikan 40 soal remidi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. MODAL DETAIL JAWABAN MURID (UNTUK GURU)                -->
+        <!-- ========================================================= -->
+        <div id="teacher-detail-modal" class="hidden fixed inset-0 z-50 bg-atelier-espresso/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+            <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col border border-atelier-sand shadow-2xl fade-in overflow-hidden">
+                <!-- Header Modal -->
+                <div class="bg-atelier-espresso text-atelier-bg p-5 sm:p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-atelier-sand font-semibold uppercase tracking-wider">Lembar Analisis Jawaban Murid</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold mt-0.5" id="modal-student-title">Nama Murid (Absen -)</h3>
+                        <p class="text-xs text-atelier-sand mt-1" id="modal-student-subtitle">Skor: 0 • Benar: 0/40</p>
+                    </div>
+                    <button type="button" id="btn-close-detail-modal"
+                        class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Konten Scrollable -->
+                <div id="modal-detail-body" class="p-5 sm:p-6 overflow-y-auto space-y-3 bg-atelier-bg/50">
+                    <!-- Diisi via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 7. MODAL KONFIRMASI RESET DATA REKAP GURU                 -->
+        <!-- ========================================================= -->
+        <div id="clear-data-modal" class="hidden fixed inset-0 z-50 bg-atelier-espresso/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-atelier-sand shadow-2xl fade-in">
+                <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-atelier-espresso">Hapus Seluruh Rekap Nilai?</h3>
+                <p class="text-sm text-atelier-muted mt-2 leading-relaxed">
+                    Tindakan ini akan menghapus seluruh data pengerjaan murid kelas <strong>XI DPB 2</strong> yang tersimpan di dashboard guru. Pastikan Anda sudah mengekspor data ke CSV/Excel jika diperlukan.
+                </p>
+                <div class="mt-6 flex items-center justify-end gap-3">
+                    <button type="button" id="btn-cancel-clear"
+                        class="px-4 py-2.5 rounded-xl border border-atelier-sand bg-atelier-bg hover:bg-atelier-cream text-atelier-espresso font-semibold text-sm transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="button" id="btn-confirm-clear"
+                        class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-md transition cursor-pointer">
+                        Ya, Hapus Semua Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-atelier-sand bg-white/80 py-5 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-atelier-muted">
+            <p>© 2026 Remidi Konsentrasi Keahlian Busana • Kelas XI DPB 2</p>
+            <p>Materi: Analisis Pola Kemeja Busana (40 Butir Soal)</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- SCRIPT LOGIKA GAME EDUKASI, CLOUD SYNC & PORTAL GURU     -->
+    <!-- ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Cloud Storage (Firebase Firestore) dengan Fallback aman
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'remidi-busana-xi-dpb-2';
+        const LOCAL_STORAGE_KEY = 'remidi_busana_xi_dpb_2_records';
+        const TEACHER_PIN = '1234';
+
+        let allSubmissions = []; // Menampung seluruh data nilai murid (real-time)
+
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
+
+                    // Dengarkan perubahan data murid secara real-time (Path sesuai Rule 1)
+                    const resultsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'remidi_xi_dpb_2');
+                    onSnapshot(resultsColRef, (snapshot) => {
+                        const cloudData = [];
+                        snapshot.forEach((docSnap) => {
+                            cloudData.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        // Sinkronkan juga ke localStorage sebagai cadangan
+                        allSubmissions = mergeAndSortSubmissions(cloudData, loadLocalSubmissions());
+                        saveLocalSubmissions(allSubmissions);
+                        renderTeacherDashboard();
+                    }, (err) => {
+                        console.warn("Firestore listener error, beralih ke mode lokal:", err);
+                        allSubmissions = loadLocalSubmissions();
+                        renderTeacherDashboard();
+                    });
+                } else {
+                    allSubmissions = loadLocalSubmissions();
+                    renderTeacherDashboard();
+                }
+            } catch (error) {
+                console.warn("Inisialisasi cloud tidak tersedia, menggunakan penyimpanan lokal:", error);
+                allSubmissions = loadLocalSubmissions();
+                renderTeacherDashboard();
+            }
+        }
+
+        function loadLocalSubmissions() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalSubmissions(records) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(records));
+            } catch (e) {
+                console.warn("Gagal menyimpan ke localStorage:", e);
+            }
+        }
+
+        function mergeAndSortSubmissions(cloudList, localList) {
+            const map = new Map();
+            localList.forEach(item => map.set(item.submissionKey || item.id, item));
+            cloudList.forEach(item => map.set(item.submissionKey || item.id, item));
+            const merged = Array.from(map.values());
+            // Urutkan berdasarkan nomor absen (ascending), lalu waktu terbaru
+            return merged.sort((a, b) => {
+                const absenA = parseInt(a.absen, 10) || 999;
+                const absenB = parseInt(b.absen, 10) || 999;
+                if (absenA !== absenB) return absenA - absenB;
+                return (b.timestamp || 0) - (a.timestamp || 0);
+            });
+        }
+
+        async function saveSubmissionRecord(record) {
+            // Simpan lokal langsung
+            const updatedLocal = mergeAndSortSubmissions([record], loadLocalSubmissions());
+            saveLocalSubmissions(updatedLocal);
+            allSubmissions = updatedLocal;
+            renderTeacherDashboard();
+
+            // Simpan ke Firestore jika terautentikasi
+            if (db && currentUser) {
+                try {
+                    const resultsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'remidi_xi_dpb_2');
+                    await addDoc(resultsColRef, record);
+                } catch (err) {
+                    console.warn("Gagal mengirim data ke cloud:", err);
+                }
+            }
+        }
+
+        async function clearAllSubmissionRecords() {
+            localStorage.removeItem(LOCAL_STORAGE_KEY);
+            allSubmissions = [];
+            renderTeacherDashboard();
+
+            if (db && currentUser) {
+                try {
+                    const resultsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'remidi_xi_dpb_2');
+                    const snap = await getDocs(resultsColRef);
+                    const deletePromises = [];
+                    snap.forEach((docSnap) => {
+                        deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'remidi_xi_dpb_2', docSnap.id)));
+                    });
+                    await Promise.all(deletePromises);
+                } catch (err) {
+                    console.warn("Gagal menghapus data cloud:", err);
+                }
+            }
+        }
+
+        /**
+         * Bank Data 40 Soal Pilihan Ganda: Analisis Pola Kemeja Busana
+         */
+        const quizQuestions = [
+            // --- KATEGORI 1: ANATOMI & KOMPONEN POLA KEMEJA (1-10) ---
+            {
+                id: 1,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Pada pola kemeja klasik, komponen yang menghubungkan bagian punggung atas dengan garis bahu dan berfungsi menopang beban jatuhnya kemeja di area bahu disebut...",
+                options: [
+                    "Collar stand (kaki kerah)",
+                    "Yoke (pas bahu)",
+                    "Sleeve placket (belahan manset)",
+                    "Box pleat (lipit hadap)",
+                    "Button extension (lidah kancing)"
+                ],
+                correct: 1,
+                explanation: "Yoke (pas bahu) adalah potongan melintang di bagian punggung atas yang menyambungkan badan belakang dengan bagian depan pada garis bahu, biasanya dibuat dua lapis untuk kekuatan dan kerapian."
+            },
+            {
+                id: 2,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Kerah kemeja (shirt collar) terdiri atas dua komponen pola utama yang terpisah sebelum dijahit menyatu, yaitu...",
+                options: [
+                    "Collar leaf (daun kerah) dan collar stand (kaki/penegak kerah)",
+                    "Lapel (kelepak) dan gorge line (garis sambung kerah)",
+                    "Facing (lapisan dalam) dan interfacing (kain keras)",
+                    "Neckband dan yoke depan",
+                    "Undercollar dan gusset"
+                ],
+                correct: 0,
+                explanation: "Kerah kemeja sejati (two-piece shirt collar) terdiri dari collar stand (kaki kerah yang melingkari leher) dan collar leaf/fall (daun kerah yang melipat ke bawah)."
+            },
+            {
+                id: 3,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Fungsi utama penambahan 'extension' (lidah belahan) selebar 1,5 cm hingga 2 cm melewati garis Tengah Muka (TM/Center Front) pada pola badan depan kemeja adalah...",
+                options: [
+                    "Memberikan kelonggaran gerak pada lingkar dada",
+                    "Tempat pemasangan kancing dan lubang kancing agar tumpuk menumpuk tepat di garis TM",
+                    "Mengurangi kerutan pada kerung lengan depan",
+                    "Menyamakan panjang sisi badan depan dan belakang",
+                    "Sebagai kampuh lipatan kelim bawah kemeja"
+                ],
+                correct: 1,
+                explanation: "Garis Tengah Muka (TM) merupakan titik pusat pertemuan kancing dan lubang kancing. Extension ditambahkan di luar garis TM agar kain dapat bertumpuk rapi tanpa mengurangi ukuran lingkar badan."
+            },
+            {
+                id: 4,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Pada bagian bawah lengan kemeja panjang sebelum disambung dengan manset (cuff), terdapat belahan yang dilapisi dengan komponen pola berbentuk rumah kecil memanjang. Komponen ini disebut...",
+                options: [
+                    "Cuff band",
+                    "Armscye facing",
+                    "Sleeve placket (belahan manset)",
+                    "Gusset triangle",
+                    "French seam binding"
+                ],
+                correct: 2,
+                explanation: "Sleeve placket (sering disebut tailored placket) adalah belahan pada ujung lengan kemeja yang memungkinkan manset dibuka lebar saat tangan masuk dan dikancingkan rapat saat dipakai."
+            },
+            {
+                id: 5,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Lipit yang terletak tepat di tengah punggung (Tengah Belakang) tepat di bawah sambungan yoke dan menghadap ke arah berlawanan (dua lipatan saling membelakangi di bagian dalam) dikenal sebagai...",
+                options: [
+                    "Side pleats (lipit sisi)",
+                    "Inverted pleat (lipit sungkup)",
+                    "Box pleat (lipit hadap)",
+                    "Pin tucks (lipit jarum)",
+                    "Dart equivalent (lipit pantas)"
+                ],
+                correct: 2,
+                explanation: "Box pleat (lipit hadap) berada di tengah belakang di bawah yoke. Lipatan kain di permukaan luar tampak menonjol ke tengah dan memberikan ruang gerak ekstra bagi punggung."
+            },
+            {
+                id: 6,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Bagian lengkungan pada ujung bawah sisi kemeja (pertemuan jahitan sisi badan depan dan belakang yang melengkung naik ke atas) disebut...",
+                options: [
+                    "Shirttail hem",
+                    "Placket overlap",
+                    "Collar roll line",
+                    "Shoulder slope",
+                    "Armhole depth"
+                ],
+                correct: 0,
+                explanation: "Shirttail hem adalah potongan kelim bawah kemeja yang melengkung lebih panjang di bagian depan dan belakang serta naik di bagian sisi agar kemeja tetap rapi saat dimasukkan ke dalam celana."
+            },
+            {
+                id: 7,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Posisi standar penempatan saku tempel (patch pocket) pada kemeja pria maupun kemeja klasik wanita terletak pada...",
+                options: [
+                    "Bagian dada kanan atas sejajar garis bahu",
+                    "Bagian dada kiri atas dengan tepi atas saku sejajar garis ketiak/lingkar badan",
+                    "Bagian pinggang kiri tepat di atas kelim",
+                    "Bagian dada kanan bawah di bawah garis pinggang",
+                    "Tepat menempel pada garis Tengah Muka"
+                ],
+                correct: 1,
+                explanation: "Secara konvensional, saku tempel kemeja diletakkan di bagian dada kiri (memudahkan pengambilan dengan tangan kanan) dengan batas atas saku sejajar garis dada/ketiak."
+            },
+            {
+                id: 8,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Pada pola manset kemeja (cuff), ukuran panjang pola manset harus dibuat lebih panjang daripada lingkar pergelangan tangan bersih karena...",
+                options: [
+                    "Untuk menyesuaikan panjang kerung lengan atas",
+                    "Untuk kelonggaran gerak pergelangan tangan serta overlap (tumpukan) kancing dan lubang kancing",
+                    "Agar manset dapat dilipat dua kali ke arah siku",
+                    "Untuk mengimbangi penyusutan bahan saat dicuci",
+                    "Karena garis serat manset dipotong serong"
+                ],
+                correct: 1,
+                explanation: "Panjang manset kemeja biasanya merupakan hasil dari lingkar pergelangan tangan + kelonggaran (ease 2–3 cm) + overlap kancing (sekitar 2,5–3 cm)."
+            },
+            {
+                id: 9,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Pada beberapa kemeja formal, di ujung bawah jahitan sisi (pertemuan shirttail depan dan belakang) sering ditambahkan potongan kain kecil berbentuk segitiga atau segilima yang disebut...",
+                options: [
+                    "Collar stay",
+                    "Side seam gusset",
+                    "Locker loop",
+                    "Button shank",
+                    "Yoke lining"
+                ],
+                correct: 1,
+                explanation: "Side seam gusset adalah penguat berbentuk segitiga kecil di ujung bawah kampuh sisi kemeja untuk mencegah jahitan sisi mudah robek akibat tarikan."
+            },
+            {
+                id: 10,
+                category: "Anatomi & Komponen Kemeja",
+                question: "Garis lipatan imajiner tempat daun kerah (collar leaf) menekuk turun menutupi kaki kerah (collar stand) saat kemeja dikenakan disebut...",
+                options: [
+                    "Neckline seam",
+                    "Roll line (garis lipatan kerah)",
+                    "Break point",
+                    "Gorge line",
+                    "Center back fold"
+                ],
+                correct: 1,
+                explanation: "Roll line adalah garis lengkung tempat daun kerah melipat di atas kaki kerah. Desain lengkungan roll line menentukan seberapa tinggi kerah berdiri di leher."
+            },
+
+            // --- KATEGORI 2: PENGUKURAN & KONSTRUKSI POLA (11-20) ---
+            {
+                id: 11,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Ukuran utama yang menjadi patokan mutlak dalam menentukan panjang pola kaki kerah (collar stand) dan daun kerah (collar leaf) adalah...",
+                options: [
+                    "Lebar punggung",
+                    "Lingkar leher (neck circumference)",
+                    "Panjang bahu",
+                    "Lingkar badan atas",
+                    "Tinggi panggul"
+                ],
+                correct: 1,
+                explanation: "Panjang garis leher pada kaki kerah dan daun kerah harus sesuai dengan total keliling kerung leher pola badan depan dan belakang yang diturunkan dari ukuran lingkar leher."
+            },
+            {
+                id: 12,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Dalam konstruksi pola kemeja pria maupun kemeja kasual wanita, penambahan kelonggaran (ease) pada ukuran Lingkar Badan umumnya berkisar antara...",
+                options: [
+                    "0 cm – 2 cm (ketat/bodycon)",
+                    "8 cm – 16 cm tergantung model (slim fit hingga regular fit)",
+                    "25 cm – 30 cm untuk semua model",
+                    "Dikurangi 4 cm dari ukuran badan pas",
+                    "Sama persis dengan lingkar pinggang"
+                ],
+                correct: 1,
+                explanation: "Kemeja membutuhkan ruang gerak di area dada dan punggung. Model slim fit biasanya memakai ease 8–10 cm, sedangkan regular/classic fit berkisar antara 12–16 cm."
+            },
+            {
+                id: 13,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Saat mengukur panjang lengan kemeja panjang pada tubuh model, posisi lengan model yang benar adalah...",
+                options: [
+                    "Lengan lurus kaku rapat di samping badan",
+                    "Lengan diangkat lurus sejajar bahu ke samping",
+                    "Lengan sedikit ditekuk di siku (tangan bertolak pinggang atau menyentuh dada) dari puncak bahu melewati siku hingga pergelangan tangan",
+                    "Diukur dari ketiak lurus ke ujung jari tengah",
+                    "Diukur dari pangkal leher belakang hingga siku saja"
+                ],
+                correct: 2,
+                explanation: "Menekuk sedikit siku saat mengukur panjang lengan memastikan panjang lengan tidak akan tertarik naik (kependekan) saat pemakai menekuk tangan untuk menulis atau berkendara."
+            },
+            {
+                id: 14,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Pada konstruksi pola lengan kemeja (shirt sleeve), perbandingan tinggi puncak lengan (sleeve cap height) terhadap kerung lengan kemeja dibandingkan dengan jas/blazer adalah...",
+                options: [
+                    "Lebih tinggi daripada jas agar bahu terlihat tegak",
+                    "Lebih rendah/landai daripada jas agar memberikan keleluasaan gerak lengan yang tinggi",
+                    "Sama tinggi persis dengan pola lengan kebaya",
+                    "Tidak memiliki tinggi puncak lengan sama sekali",
+                    "Selalu 25 cm untuk semua ukuran badan"
+                ],
+                correct: 1,
+                explanation: "Lengan kemeja memiliki sleeve cap yang lebih rendah (landai) dan kerung yang lebih lebar dibanding jas. Ini memungkinkan lengan diangkat dengan bebas tanpa menarik seluruh badan kemeja ke atas."
+            },
+            {
+                id: 15,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Jika panjang lengan kemeja jadi yang diinginkan adalah 60 cm dan lebar manset (cuff) yang akan dipasang adalah 6 cm, berapakah panjang pola lengan sebelum ditambah kampuh?",
+                options: [
+                    "60 cm (karena manset menempel di luar)",
+                    "66 cm (panjang lengan ditambah lebar manset)",
+                    "54 cm (panjang lengan dikurangi lebar manset) ditambah sedikit kelonggaran blouson ±1-2 cm",
+                    "63 cm untuk semua ukuran manset",
+                    "50 cm tanpa kelonggaran"
+                ],
+                correct: 2,
+                explanation: "Total panjang lengan kemeja adalah gabungan dari pola lengan dan manset. Oleh karena itu, panjang pola lengan harus dikurangi tinggi manset jadi, lalu ditambah sedikit kelonggaran tekuk (±1–2 cm)."
+            },
+            {
+                id: 16,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Pada konstruksi pola kaki kerah (collar stand), kelengkungan garis bawah kaki kerah (yang menempel pada leher baju) biasanya dinaikkan di bagian ujung depan (TM) sekitar 1,5 cm – 2 cm. Tujuannya adalah...",
+                options: [
+                    "Agar ujung kerah menghadap lurus ke bawah",
+                    "Agar kerah dapat melingkari pangkal leher secara ergonomis dan tidak menekan tulang selangka",
+                    "Untuk menghemat pemakaian kain keras (interfacing)",
+                    "Agar daun kerah lebih pendek daripada kaki kerah",
+                    "Supaya kancing kerah tersembunyi di dalam"
+                ],
+                correct: 1,
+                explanation: "Leher manusia berbentuk silinder yang miring ke depan. Menaikkan lengkungan ujung depan collar stand membuat kerah memeluk kontur leher dengan nyaman dan rapi."
+            },
+            {
+                id: 17,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Berapakah selisih standar antara tinggi daun kerah (collar leaf) dengan tinggi kaki kerah (collar stand) pada bagian Tengah Belakang (TB) agar sambungan jahitan di leher belakang tertutup sempurna saat kerah dilipat?",
+                options: [
+                    "Daun kerah lebih pendek 1 cm dari kaki kerah",
+                    "Daun kerah dan kaki kerah memiliki tinggi yang sama persis",
+                    "Daun kerah lebih tinggi sekitar 1 cm – 1,5 cm daripada kaki kerah",
+                    "Kaki kerah dua kali lebih tinggi daripada daun kerah",
+                    "Daun kerah tidak memiliki tinggi standar"
+                ],
+                correct: 2,
+                explanation: "Daun kerah di bagian Tengah Belakang harus lebih lebar/tinggi ±1–1,5 cm dibanding kaki kerah agar ketika dilipat turun, ujung daun kerah menutup penuh jahitan sambungan kaki kerah dan badan."
+            },
+            {
+                id: 18,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Dalam pembuatan pola dasar kemeja wanita (fitted shirt) yang menggunakan lipit pantas (kupnat), perbedaan mendasar dibandingkan pola kemeja pria terletak pada...",
+                options: [
+                    "Kemeja wanita tidak menggunakan kerah berdiri",
+                    "Adanya penyesuaian kontur payudara (bust dart / kupnat sisi atau pinggang) serta perbedaan selisih lingkar dada, pinggang, dan panggul",
+                    "Kemeja wanita selalu menggunakan lengan raglan",
+                    "Kancing kemeja wanita berada di sisi kiri, sedangkan pria di sisi kiri juga",
+                    "Lebar bahu wanita dibuat lebih lebar dari panggul"
+                ],
+                correct: 1,
+                explanation: "Tubuh wanita memiliki proyeksi dada dan lekuk pinggang yang signifikan, sehingga analisis pola kemeja wanita memerlukan kupnat (dart) atau garis princess agar tidak tertarik di dada dan tidak menggelembung di pinggang."
+            },
+            {
+                id: 19,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Pada aturan busana klasik, letak lubang kancing dan kancing pada kemeja wanita dibandingkan kemeja pria adalah...",
+                options: [
+                    "Kemeja wanita: lubang kancing di belahan kanan (menutup dari kanan ke kiri); Kemeja pria: lubang kancing di belahan kiri (menutup dari kiri ke kanan)",
+                    "Keduanya sama-sama menutup dari kiri ke kanan",
+                    "Kemeja wanita tidak menggunakan lubang kancing",
+                    "Kemeja pria menutup dari kanan ke kiri",
+                    "Lubang kancing wanita selalu diletakkan di bagian belakang"
+                ],
+                correct: 0,
+                explanation: "Secara tradisional, belahan kemeja wanita bertumpuk dari kanan ke kiri (lubang kancing di sisi kanan pemakai), sedangkan kemeja pria bertumpuk dari kiri ke kanan (lubang kancing di sisi kiri pemakai)."
+            },
+            {
+                id: 20,
+                category: "Pengukuran & Konstruksi Pola",
+                question: "Saat mengukur kerung lengan (armhole) pola badan depan dan belakang untuk mencocokkannya dengan kerung lengan (sleeve cap) pola lengan kemeja, kondisi ideal yang harus dicapai adalah...",
+                options: [
+                    "Kerung lengan pada pola lengan lebih kecil 3 cm dari kerung badan",
+                    "Kerung lengan pada pola lengan sama besar atau lebih besar sedikit (ease ±1,5 – 2,5 cm) dari kerung badan",
+                    "Kerung lengan pada pola lengan lebih besar 10 cm dari kerung badan",
+                    "Kerung badan depan harus lebih besar dari kerung badan belakang",
+                    "Tidak perlu diukur karena akan menyesuaikan saat dijahit"
+                ],
+                correct: 1,
+                explanation: "Kerung pada pola lengan kemeja membutuhkan sedikit ease (±1,5–2,5 cm) dibanding kerung badan agar puncak lengan membentuk lengkungan 3D yang mulus di ujung bahu tanpa berkerut."
+            },
+
+            // --- KATEGORI 3: PECAH POLA & TEKNIS JAHIT (21-30) ---
+            {
+                id: 21,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Dalam proses pecah pola yoke (pas bahu) pada badan belakang kemeja, garis potong yoke biasanya dibuat memanjang dari garis bahu belakang (sekitar 3–5 cm di bawah kerung leher belakang) dan sering kali...",
+                options: [
+                    "Garis bahu depan digeser maju ke depan sekitar 1,5 – 2 cm sehingga jahitan bahu terletak sedikit di bagian depan bahu",
+                    "Garis bahu dipindahkan ke bawah ketiak",
+                    "Yoke dipotong lurus vertikal mengikuti Tengah Belakang",
+                    "Bagian yoke dibuat lebih sempit 4 cm dari lebar punggung",
+                    "Yoke hanya dipasang pada kemeja lengan pendek"
+                ],
+                correct: 0,
+                explanation: "Pada analisis pecah pola kemeja modern, garis bahu badan depan sering dipotong 1,5–2 cm dan digabungkan ke pola yoke belakang. Ini membuat jahitan bahu jatuh sedikit ke depan bahu sehingga tampak lebih tegap dan rapi."
+            },
+            {
+                id: 22,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Jika Anda ingin mengubah desain bagian belakang kemeja dari tanpa lipit menjadi menggunakan 'Box Pleat' selebar 4 cm (lipatan masing-masing sisi 2 cm), maka pada pola badan belakang di bawah garis yoke harus dilakukan penambahan lebar pada garis Tengah Belakang sebesar...",
+                options: [
+                    "2 cm dari lipatan TB",
+                    "4 cm dari garis TB (total penambahan 8 cm untuk seluruh lebar punggung)",
+                    "1 cm saja",
+                    "6 cm dari lipatan TB",
+                    "Tidak perlu penambahan lebar pada pola"
+                ],
+                correct: 1,
+                explanation: "Satu lipatan box pleat selebar 4 cm membutuhkan kain lipatan ke dalam seluas 2 cm + 2 cm = 4 cm pada setengah pola (dari garis lipatan TB), atau total 8 cm untuk keseluruhan badan belakang."
+            },
+            {
+                id: 23,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Arah serat kain (grainline) standar pada komponen pola badan depan, badan belakang, dan lengan kemeja adalah...",
+                options: [
+                    "Serong 45 derajat (bias grain)",
+                    "Melintang mengikuti arah benang pakan (crosswise grain)",
+                    "Memanjang lurus sejajar dengan tepi kain / benang lungsin (lengthwise grain)",
+                    "Bebas mengikuti sisa kain",
+                    "Melengkung mengikuti kerung lengan"
+                ],
+                correct: 2,
+                explanation: "Benang lungsin (lengthwise grain) memiliki stabilitas paling tinggi dan tidak mudah mulur, sehingga badan dan lengan kemeja wajib diletakkan sejajar arah serat memanjang."
+            },
+            {
+                id: 24,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Dalam teknik pemotongan pola yoke (pas bahu) pada kemeja berbahan motif garis (stripes) atau kotak-kotak (plaid), desainer pola sering memotong yoke dengan arah serat...",
+                options: [
+                    "Tetap memanjang lurus agar tidak boros kain",
+                    "Melintang (horizontal) atau serong 45 derajat (bias) sebagai aksen estetika sekaligus menambah elastisitas bahu",
+                    "Tidak beraturan antara kiri dan kanan",
+                    "Hanya mengikuti arah serat lengan",
+                    "Dipotong terbalik bagian buruk kain di luar"
+                ],
+                correct: 1,
+                explanation: "Memotong yoke secara horizontal atau bias pada kain bergaris menciptakan kontras visual yang mewah (split yoke) serta memberikan sedikit kelenturan alami mengikuti gerakan bahu."
+            },
+            {
+                id: 25,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Tanda cekris (notches) pada bagian kerung lengan (armhole) pola badan depan dan kerung puncak lengan depan berjumlah...",
+                options: [
+                    "Satu buah cekris (single notch) untuk menandai bagian depan, sedangkan bagian belakang menggunakan dua cekris (double notch)",
+                    "Tiga buah cekris di bagian depan",
+                    "Tidak diberi cekris agar kain tidak sobek",
+                    "Dua cekris di depan dan satu cekris di belakang",
+                    "Cekris hanya diberikan pada bagian kelim bawah"
+                ],
+                correct: 0,
+                explanation: "Standar industri pola busana menetapkan 1 notch untuk kerung lengan depan dan 2 notch untuk kerung lengan belakang agar penjahit tidak tertukar memasang lengan kiri dan kanan."
+            },
+            {
+                id: 26,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Untuk menghasilkan jahitan sisi dan jahitan lengan bagian dalam kemeja yang kuat, rapi tanpa obrasan di bagian dalam (seperti standar kemeja formal), kampuh yang digunakan adalah kampuh pipih (flat-felled seam). Penambahan kampuh yang ideal pada pola untuk teknik ini adalah...",
+                options: [
+                    "0,5 cm di kedua sisi",
+                    "1,5 cm pada satu sisi (yang akan dilipat membungkus) dan 0,7 cm pada sisi pasangannya (atau sama-sama 1,5 cm lalu dipangkas salah satunya)",
+                    "3 cm di kedua sisi",
+                    "Tanpa kampuh sama sekali",
+                    "0,3 cm di seluruh keliling pola"
+                ],
+                correct: 1,
+                explanation: "Kampuh pipih (flat-felled seam) membutuhkan satu sisi kampuh lebih lebar untuk membungkus tepi kampuh pasangannya yang lebih sempit sehingga seluruh tiras kain tertutup rapat di dalam."
+            },
+            {
+                id: 27,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Pada pola kerah kemeja (collar leaf dan collar stand), pemberian kampuh jahitan pada bagian tepi atas kerah dan kerung leher sebaiknya dibuat presisi sebesar...",
+                options: [
+                    "2,5 cm – 3 cm",
+                    "0,6 cm – 1 cm (1/4 inci hingga 3/8 inci)",
+                    "2 cm merata",
+                    "0,2 cm saja",
+                    "4 cm di bagian ujung kerah"
+                ],
+                correct: 1,
+                explanation: "Komponen kecil dan melengkung tajam seperti kerah membutuhkan kampuh sempit (0,6–1 cm) agar saat dibalik sudut ujung kerah tetap lancip, tipis, dan tidak menggumpal."
+            },
+            {
+                id: 28,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Jika pada ujung bawah lengan kemeja terdapat dua buah lipit kecil (sleeve pleats) masing-masing selebar 1,5 cm yang menghadap ke arah belahan manset (placket), maka ukuran lebar ujung bawah pola lengan harus sama dengan...",
+                options: [
+                    "Panjang manset dikurangi 3 cm",
+                    "Panjang manset ditambah 3 cm (2 x 1,5 cm untuk lipit) sebelum kampuh",
+                    "Sama persis dengan lingkar kerung lengan atas",
+                    "Setengah dari panjang manset",
+                    "Panjang manset ditambah 10 cm"
+                ],
+                correct: 1,
+                explanation: "Lebar ujung bawah lengan setelah dilipit harus tepat sama dengan panjang manset. Karena ada 2 lipit masing-masing 1,5 cm, maka lebar pola bawah lengan = panjang manset + 3 cm."
+            },
+            {
+                id: 29,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Pada bagian dalam pola kemeja dengan belahan 'French Placket' (belahan polos tanpa jahitan tindas luar), konstruksi lipatan pada tepi Tengah Muka pola badan depan dilakukan dengan cara...",
+                options: [
+                    "Menambahkan lapisan terpisah yang dijahit di luar",
+                    "Melipat tepi kain ke arah dalam dua kali (double fold) melewati garis extension sehingga lapisan tersembunyi rapi di bagian dalam",
+                    "Memotong habis bagian extension hingga garis TM",
+                    "Menggunakan bisban serong di sepanjang Tengah Muka",
+                    "Menjahit ritsleting tersembunyi di Tengah Muka"
+                ],
+                correct: 1,
+                explanation: "French placket memiliki tampilan depan yang bersih dan minimalis karena tepi extension dilipat ke dalam dua kali tanpa jahitan tindas dekoratif di sisi luar."
+            },
+            {
+                id: 30,
+                category: "Pecah Pola & Teknis Jahit",
+                question: "Pemberian tanda titik kancing (button placement) pertama pada kaki kerah (collar stand) harus diletakkan tepat pada...",
+                options: [
+                    "Ujung paling depan lidah kaki kerah",
+                    "Perpotongan garis Tengah Muka (Center Front) dan garis tengah tinggi kaki kerah",
+                    "Garis bahu kiri",
+                    "5 cm di bawah kerung leher",
+                    "Tepat di tepi kampuh bawah kaki kerah"
+                ],
+                correct: 1,
+                explanation: "Kancing kerah wajib diletakkan tepat di garis Tengah Muka (TM) sehingga ketika dikancingkan, kedua sisi kerah bertemu simetris di tengah leher."
+            },
+
+            // --- KATEGORI 4: ANALISIS CACAT PAS / FITTING (31-40) ---
+            {
+                id: 31,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Saat kemeja dikenakan dan dikancingkan penuh, muncul lipatan-lipatan tarikan horizontal (horizontal drag lines) yang kencang di area dada depan dan kancing tampak meregang/terbuka. Penyebab utama kesalahan analisis pola ini adalah...",
+                options: [
+                    "Ukuran lingkar badan/dada pada pola terlalu sempit (kurang kelonggaran / ease)",
+                    "Panjang punggung terlalu panjang",
+                    "Lebar bahu terlalu lebar",
+                    "Tinggi puncak lengan terlalu rendah",
+                    "Lingkar leher terlalu besar"
+                ],
+                correct: 0,
+                explanation: "Garis tarikan horizontal di dada menandakan ketidakcukupan lebar melintang (lingkar badan/dada). Solusinya adalah menambah kelonggaran pada garis sisi atau menambah kedalaman kupnat dada."
+            },
+            {
+                id: 32,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Ketika seorang pemakai memiliki postur bahu tegak (square shoulders), sedangkan pola kemeja dibuat dengan kemiringan bahu standar, cacat pas (fitting defect) yang akan tampak pada kemeja adalah...",
+                options: [
+                    "Muncul kerutan diagonal dari ketiak menuju ujung bahu karena ujung bahu kain terangkat naik",
+                    "Kemeja melorot jauh ke bawah siku",
+                    "Kerah belakang mencekik tengkuk",
+                    "Kelim bawah depan terangkat tinggi",
+                    "Saku dada bergeser ke samping ketiak"
+                ],
+                correct: 0,
+                explanation: "Pada bahu tegak (square shoulders), tulang bahu luar lebih tinggi dari pola standar sehingga mendorong ujung bahu kain ke atas dan menimbulkan tarikan/kerutan diagonal dari arah leher/ketiak menuju ujung bahu."
+            },
+            {
+                id: 33,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Sebaliknya, pada pemakai dengan postur bahu turun/landai (sloping shoulders), pola kemeja standar akan menghasilkan cacat pas berupa...",
+                options: [
+                    "Garis bahu terlalu tinggi di leher",
+                    "Kain menggantung kendur dengan lipatan diagonal mengarah dari leher turun ke arah ketiak/lengan",
+                    "Kancing kerah tidak bisa ditutup",
+                    "Lengan kemeja tertarik naik hingga ke siku",
+                    "Lipit belakang terbuka lebar"
+                ],
+                correct: 1,
+                explanation: "Bahu landai lebih rendah dari kemiringan pola standar, sehingga terdapat kelebihan kain di ujung bahu yang jatuh membentuk lipatan diagonal mengarah ke ketiak."
+            },
+            {
+                id: 34,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Pada area leher belakang kemeja, sering dijumpai lipatan kain melintang horizontal tepat di bawah kaki kerah (collar stand). Analisis perbaikan pola yang tepat untuk mengatasi masalah ini adalah...",
+                options: [
+                    "Memperbesar ukuran manset lengan",
+                    "Menurunkan garis kerung leher belakang atau memendekkan sedikit panjang Tengah Belakang atas agar kain tidak menumpuk di bawah kerah",
+                    "Menambah lebar extension Tengah Muka",
+                    "Memperpanjang shirttail hem bagian depan",
+                    "Menaikkan tinggi puncak lengan sebesar 3 cm"
+                ],
+                correct: 1,
+                explanation: "Lipatan horizontal di bawah kerah belakang terjadi karena kelebihan panjang kain vertikal di area tengkuk atau posisi kaki kerah yang terlalu menekan pangkal leher belakang."
+            },
+            {
+                id: 35,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Ketika pemakai kemeja mengangkat kedua tangannya ke depan, terasa tarikan yang sangat ketat di area punggung atas dan kerung lengan belakang. Modifikasi pola yang paling efektif mengatasi hal ini adalah...",
+                options: [
+                    "Mempersempit lebar punggung",
+                    "Menambah lebar punggung (across back) serta menambahkan atau memperdalam lipit (box pleat / side pleats) di bawah yoke",
+                    "Mengurangi kelonggaran lingkar pinggang",
+                    "Membuat kerung lengan depan lebih dalam",
+                    "Memendekkan daun kerah"
+                ],
+                correct: 1,
+                explanation: "Gerakan tangan ke depan menarik otot punggung melebar. Penambahan across back dan lipit punggung di bawah yoke memberi cadangan lebar kain saat punggung meregang."
+            },
+            {
+                id: 36,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Jika ujung daun kerah (collar points) tampak mencuat ke atas dan tidak menempel rapi pada badan depan kemeja saat dipakai, kemungkinan besar kesalahan pada pola kerah adalah...",
+                options: [
+                    "Panjang kerah terlalu besar dibanding lingkar leher badan",
+                    "Kurangnya kelengkungan pada garis leher daun kerah atau bagian roll line terlalu lurus/sempit dibanding kaki kerah",
+                    "Kain keras (interfacing) tidak dipasang pada manset",
+                    "Lebar bahu terlalu sempit 1 cm",
+                    "Saku tempel dipasang terlalu tinggi"
+                ],
+                correct: 1,
+                explanation: "Daun kerah membutuhkan ruang putar (turn of cloth) dan kelengkungan yang tepat di sepanjang tepi luarnya agar ujung kerah jatuh rebah (flat) menyentuh dada kemeja."
+            },
+            {
+                id: 37,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Pada kemeja lengan panjang, muncul kerutan vertikal panjang di sepanjang puncak lengan (dari bahu turun ke arah siku) saat lengan menggantung rileks. Penyebab pada pola lengan adalah...",
+                options: [
+                    "Tinggi puncak lengan (sleeve cap) terlalu rendah untuk ukuran kerung lengan badan tersebut",
+                    "Manset terlalu lebar",
+                    "Panjang lengan terlalu pendek",
+                    "Belahan placket terlalu panjang",
+                    "Arah serat lengan dipotong memanjang"
+                ],
+                correct: 0,
+                explanation: "Jika sleeve cap terlalu rendah, kain tidak cukup tinggi untuk mencapai puncak bahu sehingga menarik kain di bagian tengah lengan membentuk lipatan vertikal memanjang."
+            },
+            {
+                id: 38,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Sebaliknya, jika pada bagian puncak lengan atas muncul kerutan horizontal (melintang) tepat di bawah sambungan bahu, hal ini menandakan bahwa pada pola lengan...",
+                options: [
+                    "Tinggi puncak lengan (sleeve cap) terlalu tinggi sehingga kelebihan panjang vertikal di puncak bahu",
+                    "Kerung lengan terlalu sempit",
+                    "Lingkar pergelangan tangan terlalu besar",
+                    "Tanda cekris (notch) terpasang terbalik",
+                    "Lebar punggung terlalu sempit"
+                ],
+                correct: 0,
+                explanation: "Sleeve cap yang terlalu tinggi menciptakan kelebihan kain secara vertikal di bagian atas lengan, sehingga kain melipat secara horizontal saat lengan turun."
+            },
+            {
+                id: 39,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Pada kemeja wanita tanpa kupnat yang dikenakan oleh pemakai berpayudara besar (full bust), kelim bawah bagian depan kemeja sering tampak terangkat naik lebih tinggi daripada bagian belakang. Solusi analisis pola yang paling tepat adalah...",
+                options: [
+                    "Memotong kelim belakang agar sama pendeknya",
+                    "Melakukan Full Bust Adjustment (FBA) dengan menambah panjang dan lebar khusus di area dada depan serta membentuk kupnat sisi/pinggang",
+                    "Memperlebar kerah kemeja",
+                    "Mempersempit lebar bahu depan",
+                    "Menggeser letak kancing ke arah samping"
+                ],
+                correct: 1,
+                explanation: "Payudara yang besar membutuhkan panjang vertikal sekaligus lebar horizontal ekstra pada bagian depan. Full Bust Adjustment (FBA) menambah ruang tersebut sehingga kelim bawah depan kembali sejajar horizontal."
+            },
+            {
+                id: 40,
+                category: "Analisis Cacat Pas (Fitting)",
+                question: "Saat kerah kemeja dikancingkan, bagian kaki kerah (collar stand) terasa sesak mencekik di bagian depan tenggorokan meskipun ukuran lingkar leher belakang sudah pas. Perbaikan pola yang harus dilakukan adalah...",
+                options: [
+                    "Memperdalam lengkungan kerung leher depan (front neck drop) pada pola badan depan dan menyesuaikan panjang kerah",
+                    "Menaikkan garis bahu depan sebesar 2 cm",
+                    "Mempersempit lebar yoke belakang",
+                    "Mengurangi lebar extension kancing",
+                    "Menambah panjang lengan kemeja"
+                ],
+                correct: 0,
+                explanation: "Jika kerung leher depan (front neck drop) kurang turun/dalam, tepi depan collar stand akan menekan jakun atau pangkal tenggorokan. Menurunkan kerung leher depan memberi ruang yang nyaman di leher depan."
+            }
+        ];
+
+        // State Aplikasi
+        let userData = {
+            name: "",
+            absen: "",
+            classInfo: "XI DPB 2"
+        };
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let flaggedQuestions = new Array(quizQuestions.length).fill(false);
+
+        // Referensi Elemen DOM
+        const loginScreen = document.getElementById('login-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const teacherDashboard = document.getElementById('teacher-dashboard');
+
+        const tabStudentLogin = document.getElementById('tab-student-login');
+        const tabTeacherLogin = document.getElementById('tab-teacher-login');
+        const studentLoginCard = document.getElementById('student-login-card');
+        const teacherLoginCard = document.getElementById('teacher-login-card');
+        const btnOpenTeacherNav = document.getElementById('btn-open-teacher-nav');
+
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const loginErrorText = document.getElementById('login-error-text');
+        const studentNameInput = document.getElementById('student-name');
+        const studentAbsenInput = document.getElementById('student-absen');
+        const studentClassInput = document.getElementById('student-class');
+
+        const teacherPinForm = document.getElementById('teacher-pin-form');
+        const teacherPinInput = document.getElementById('teacher-pin-input');
+        const teacherPinError = document.getElementById('teacher-pin-error');
+        const btnTeacherLogout = document.getElementById('btn-teacher-logout');
+
+        const headerUserInfo = document.getElementById('header-user-info');
+        const headerAvatar = document.getElementById('header-avatar');
+        const headerUserName = document.getElementById('header-user-name');
+        const headerUserClass = document.getElementById('header-user-class');
+
+        const questionBadge = document.getElementById('question-badge');
+        const questionCategory = document.getElementById('question-category');
+        const answeredCountEl = document.getElementById('answered-count');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const questionNavGrid = document.getElementById('question-nav-grid');
+
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnNextText = document.getElementById('btn-next-text');
+        const btnFlag = document.getElementById('btn-flag');
+        const flagIcon = document.getElementById('flag-icon');
+        const flagText = document.getElementById('flag-text');
+        const btnSubmitQuiz = document.getElementById('btn-submit-quiz');
+
+        const submitModal = document.getElementById('submit-modal');
+        const modalSummaryText = document.getElementById('modal-summary-text');
+        const btnCancelSubmit = document.getElementById('btn-cancel-submit');
+        const btnConfirmSubmit = document.getElementById('btn-confirm-submit');
+        const btnRestart = document.getElementById('btn-restart');
+        const btnBackHomeFromResult = document.getElementById('btn-back-home-from-result');
+
+        // Navigasi Tab Login Murid vs Guru
+        function switchLoginTab(mode) {
+            if (mode === 'student') {
+                tabStudentLogin.className = 'py-2.5 px-4 rounded-xl bg-atelier-espresso text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition cursor-pointer';
+                tabTeacherLogin.className = 'py-2.5 px-4 rounded-xl text-atelier-espresso hover:bg-white/60 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
+                studentLoginCard.classList.remove('hidden');
+                teacherLoginCard.classList.add('hidden');
+            } else {
+                tabTeacherLogin.className = 'py-2.5 px-4 rounded-xl bg-atelier-espresso text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition cursor-pointer';
+                tabStudentLogin.className = 'py-2.5 px-4 rounded-xl text-atelier-espresso hover:bg-white/60 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
+                teacherLoginCard.classList.remove('hidden');
+                studentLoginCard.classList.add('hidden');
+                teacherPinInput.focus();
+            }
+        }
+
+        tabStudentLogin.addEventListener('click', () => switchLoginTab('student'));
+        tabTeacherLogin.addEventListener('click', () => switchLoginTab('teacher'));
+
+        btnOpenTeacherNav.addEventListener('click', () => {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            teacherDashboard.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            switchLoginTab('teacher');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Autentikasi PIN Guru
+        teacherPinForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pinVal = teacherPinInput.value.trim();
+            if (pinVal === TEACHER_PIN) {
+                teacherPinError.classList.add('hidden');
+                teacherPinInput.value = '';
+                loginScreen.classList.add('hidden');
+                teacherDashboard.classList.remove('hidden');
+                renderTeacherDashboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                teacherPinError.classList.remove('hidden');
+                teacherPinInput.focus();
+            }
+        });
+
+        btnTeacherLogout.addEventListener('click', () => {
+            teacherDashboard.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            switchLoginTab('student');
+        });
+
+        /**
+         * 1. Proses Login Murid
+         */
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameVal = studentNameInput.value.trim();
+            const absenVal = studentAbsenInput.value.trim();
+            const classVal = studentClassInput.value.trim() || "XI DPB 2";
+
+            if (!nameVal || !absenVal) {
+                loginErrorText.textContent = !nameVal 
+                    ? "Harap masukkan Nama Lengkap Murid terlebih dahulu." 
+                    : "Harap masukkan Nomor Absen Anda.";
+                loginError.classList.remove('hidden');
+                (!nameVal ? studentNameInput : studentAbsenInput).focus();
+                return;
+            }
+
+            loginError.classList.add('hidden');
+            userData.name = nameVal;
+            userData.absen = absenVal;
+            userData.classInfo = classVal;
+
+            // Update Header Info
+            headerAvatar.textContent = userData.absen;
+            headerUserName.textContent = userData.name;
+            headerUserClass.textContent = `Absen ${userData.absen} • ${userData.classInfo}`;
+            headerUserInfo.classList.remove('hidden');
+            headerUserInfo.classList.add('flex');
+
+            // Transisi ke layar kuis
+            loginScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            initQuiz();
+        });
+
+        /**
+         * 2. Inisialisasi & Render Kuis
+         */
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            flaggedQuestions = new Array(quizQuestions.length).fill(false);
+            renderNavGrid();
+            renderQuestion(0);
+        }
+
+        function renderQuestion(index) {
+            currentQuestionIndex = index;
+            const q = quizQuestions[index];
+            const total = quizQuestions.length;
+
+            // Update Badge & Kategori
+            questionBadge.textContent = `Soal ${index + 1} / ${total}`;
+            questionCategory.textContent = q.category;
+
+            // Update Teks Pertanyaan
+            questionText.textContent = `${index + 1}. ${q.question}`;
+
+            // Render Pilihan Jawaban (A - E)
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, optIndex) => {
+                const isSelected = userAnswers[index] === optIndex;
+                const optionBtn = document.createElement('button');
+                optionBtn.type = 'button';
+                optionBtn.className = `w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 cursor-pointer ${
+                    isSelected 
+                        ? 'border-atelier-espresso bg-atelier-cream/80 shadow-xs' 
+                        : 'border-atelier-sand/70 bg-atelier-bg/40 hover:bg-atelier-cream/40 hover:border-atelier-mocha/50'
+                }`;
+
+                optionBtn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center font-bold text-sm transition ${
+                        isSelected 
+                            ? 'bg-atelier-espresso text-white' 
+                            : 'bg-white border border-atelier-sand text-atelier-espresso'
+                    }">
+                        ${letters[optIndex]}
+                    </span>
+                    <span class="text-sm sm:text-base text-atelier-espresso leading-relaxed pt-1 font-medium">
+                        ${optText}
+                    </span>
+                `;
+
+                optionBtn.addEventListener('click', () => selectOption(optIndex));
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Update status tombol Sebelumnya & Selanjutnya
+            btnPrev.disabled = index === 0;
+            if (index === total - 1) {
+                btnNextText.textContent = "Selesai & Kumpulkan";
+                btnNext.classList.remove('bg-atelier-espresso', 'hover:bg-atelier-mocha');
+                btnNext.classList.add('bg-atelier-terracotta', 'hover:bg-[#a14d35]');
+            } else {
+                btnNextText.textContent = "Selanjutnya";
+                btnNext.classList.add('bg-atelier-espresso', 'hover:bg-atelier-mocha');
+                btnNext.classList.remove('bg-atelier-terracotta', 'hover:bg-[#a14d35]');
+            }
+
+            // Update status tombol Ragu-ragu
+            updateFlagButtonUI();
+            updateProgressUI();
+            renderNavGrid();
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentQuestionIndex] = optIndex;
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function updateFlagButtonUI() {
+            const isFlagged = flaggedQuestions[currentQuestionIndex];
+            if (isFlagged) {
+                btnFlag.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-800');
+                btnFlag.classList.add('bg-amber-400', 'border-amber-500', 'text-atelier-espresso');
+                flagIcon.className = 'fa-solid fa-flag';
+                flagText.textContent = 'Ditandai Ragu-ragu';
+            } else {
+                btnFlag.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-800');
+                btnFlag.classList.remove('bg-amber-400', 'border-amber-500', 'text-atelier-espresso');
+                flagIcon.className = 'fa-regular fa-flag';
+                flagText.textContent = 'Tandai Ragu-ragu';
+            }
+        }
+
+        function updateProgressUI() {
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            answeredCountEl.textContent = answeredCount;
+            const percentage = (answeredCount / quizQuestions.length) * 100;
+            progressBar.style.width = `${Math.max(percentage, 2.5)}%`;
+        }
+
+        function renderNavGrid() {
+            questionNavGrid.innerHTML = '';
+            quizQuestions.forEach((_, idx) => {
+                const isCurrent = idx === currentQuestionIndex;
+                const isAnswered = userAnswers[idx] !== null;
+                const isFlagged = flaggedQuestions[idx];
+
+                let bgClass = 'bg-atelier-cream text-atelier-espresso border-atelier-sand hover:bg-atelier-sand/50';
+                if (isFlagged) {
+                    bgClass = 'bg-amber-400 text-atelier-espresso border-amber-500 font-bold';
+                } else if (isAnswered) {
+                    bgClass = 'bg-atelier-sage text-white border-atelier-sage font-bold';
+                }
+
+                const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-atelier-espresso scale-105' : '';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                btn.className = `h-9 rounded-xl border text-xs transition flex items-center justify-center cursor-pointer ${bgClass} ${ringClass}`;
+                btn.addEventListener('click', () => renderQuestion(idx));
+                questionNavGrid.appendChild(btn);
+            });
+        }
+
+        // Event Listeners Navigasi Soal
+        btnPrev.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                renderQuestion(currentQuestionIndex - 1);
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                renderQuestion(currentQuestionIndex + 1);
+            } else {
+                openSubmitModal();
+            }
+        });
+
+        btnFlag.addEventListener('click', () => {
+            flaggedQuestions[currentQuestionIndex] = !flaggedQuestions[currentQuestionIndex];
+            updateFlagButtonUI();
+            renderNavGrid();
+        });
+
+        btnSubmitQuiz.addEventListener('click', openSubmitModal);
+
+        function openSubmitModal() {
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            const unansweredCount = quizQuestions.length - answeredCount;
+            const flaggedCount = flaggedQuestions.filter(f => f).length;
+
+            let summary = `Anda telah menjawab <strong>${answeredCount} dari 40 soal</strong>.`;
+            if (unansweredCount > 0) {
+                summary += ` Masih terdapat <span class="text-atelier-terracotta font-bold">${unansweredCount} soal kosong</span>.`;
+            }
+            if (flaggedCount > 0) {
+                summary += ` Terdapat <span class="text-amber-700 font-bold">${flaggedCount} soal ragu-ragu</span>.`;
+            }
+            summary += ` Apakah Anda yakin ingin mengakhiri remidi dan mengirim nilai ke rekap guru?`;
+
+            modalSummaryText.innerHTML = summary;
+            submitModal.classList.remove('hidden');
+        }
+
+        btnCancelSubmit.addEventListener('click', () => {
+            submitModal.classList.add('hidden');
+        });
+
+        btnConfirmSubmit.addEventListener('click', () => {
+            submitModal.classList.add('hidden');
+            calculateAndShowResults();
+        });
+
+        /**
+         * 3. Perhitungan Nilai Riil & Penampilan Lembar Hasil + Simpan ke Rekap Guru
+         */
+        async function calculateAndShowResults() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            const categoryStats = {};
+
+            quizQuestions.forEach((q, idx) => {
+                if (!categoryStats[q.category]) {
+                    categoryStats[q.category] = { total: 0, correct: 0 };
+                }
+                categoryStats[q.category].total++;
+
+                const ans = userAnswers[idx];
+                if (ans === null) {
+                    unansweredCount++;
+                } else if (ans === q.correct) {
+                    correctCount++;
+                    categoryStats[q.category].correct++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            // Hitung Skor Real (0 - 100)
+            const rawScore = (correctCount / quizQuestions.length) * 100;
+            const finalScore = Number.isInteger(rawScore) ? rawScore : Number(rawScore.toFixed(1));
+            const isPassed = rawScore >= 75;
+
+            // Tentukan Predikat
+            let predicate = "";
+            let badgeStyle = "";
+            if (rawScore >= 90) {
+                predicate = "Tuntas • Sangat Kompeten (Istimewa)";
+                badgeStyle = "bg-emerald-100 text-emerald-800 border border-emerald-300";
+            } else if (rawScore >= 75) {
+                predicate = "Tuntas • Kompeten (Memenuhi KKM)";
+                badgeStyle = "bg-blue-100 text-blue-800 border border-blue-300";
+            } else if (rawScore >= 60) {
+                predicate = "Belum Tuntas • Cukup Kompeten";
+                badgeStyle = "bg-amber-100 text-amber-800 border border-amber-300";
+            } else {
+                predicate = "Belum Tuntas • Perlu Pendalaman";
+                badgeStyle = "bg-rose-100 text-rose-800 border border-rose-300";
+            }
+
+            // Tanggal Pengerjaan
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            // Simpan ke Database Guru (Cloud + Local)
+            const submissionPayload = {
+                submissionKey: `${userData.absen}_${userData.name.toLowerCase()}_${now.getTime()}`,
+                name: userData.name,
+                absen: parseInt(userData.absen, 10) || userData.absen,
+                classInfo: userData.classInfo,
+                score: finalScore,
+                correctCount: correctCount,
+                wrongCount: wrongCount,
+                unansweredCount: unansweredCount,
+                passed: isPassed,
+                dateStr: dateStr,
+                timestamp: now.getTime(),
+                answers: [...userAnswers]
+            };
+            await saveSubmissionRecord(submissionPayload);
+
+            // Isi Data ke Layar Hasil
+            document.getElementById('result-student-name').textContent = `${userData.name} (Absen ${userData.absen})`;
+            document.getElementById('result-student-meta').textContent = `Kelas ${userData.classInfo} • Konsentrasi Keahlian Busana • Selesai: ${dateStr}`;
+            document.getElementById('result-score').textContent = finalScore;
+
+            const predicateEl = document.getElementById('result-predicate');
+            predicateEl.textContent = predicate;
+            predicateEl.className = `inline-block px-3.5 py-1 rounded-full text-xs font-bold ${badgeStyle}`;
+
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+            document.getElementById('stat-unanswered').textContent = unansweredCount;
+
+            document.getElementById('filter-correct-count').textContent = correctCount;
+            document.getElementById('filter-wrong-count').textContent = wrongCount + unansweredCount;
+
+            // Render Analisis Per Kategori
+            const categoryContainer = document.getElementById('category-breakdown');
+            categoryContainer.innerHTML = '';
+            Object.entries(categoryStats).forEach(([catName, data]) => {
+                const pct = Math.round((data.correct / data.total) * 100);
+                const item = document.createElement('div');
+                item.className = 'p-3.5 rounded-xl bg-atelier-bg/70 border border-atelier-sand/70';
+                item.innerHTML = `
+                    <div class="flex justify-between items-center text-xs font-bold text-atelier-espresso mb-1.5">
+                        <span>${catName}</span>
+                        <span>${data.correct}/${data.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-atelier-sand/60 rounded-full overflow-hidden">
+                        <div class="h-full bg-atelier-mocha rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                categoryContainer.appendChild(item);
+            });
+
+            // Render Seluruh 40 Soal & Pembahasan
+            renderReviewList('all');
+
+            // Tampilkan layar hasil
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderReviewList(filterType) {
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            quizQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isUnanswered = userAns === null;
+
+                if (filterType === 'correct' && !isCorrect) return;
+                if (filterType === 'wrong' && isCorrect) return;
+
+                let statusBadge = '';
+                let cardBorder = '';
+                if (isCorrect) {
+                    statusBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold"><i class="fa-solid fa-circle-check"></i> Benar</span>`;
+                    cardBorder = 'border-emerald-200';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold"><i class="fa-solid fa-circle-minus"></i> Tidak Dijawab</span>`;
+                    cardBorder = 'border-amber-200';
+                } else {
+                    statusBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold"><i class="fa-solid fa-circle-xmark"></i> Salah</span>`;
+                    cardBorder = 'border-rose-200';
+                }
+
+                let optionsHtml = '';
+                q.options.forEach((optText, optIdx) => {
+                    let rowStyle = 'bg-atelier-bg/40 border-atelier-sand/60 text-atelier-espresso';
+                    let marker = '';
+
+                    if (optIdx === q.correct) {
+                        rowStyle = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
+                        marker = `<span class="ml-auto text-xs font-bold text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-check"></i> Kunci Jawaban</span>`;
+                    } else if (optIdx === userAns && !isCorrect) {
+                        rowStyle = 'bg-rose-50 border-rose-400 text-rose-950 font-semibold';
+                        marker = `<span class="ml-auto text-xs font-bold text-rose-700 flex items-center gap-1"><i class="fa-solid fa-xmark"></i> Jawaban Anda</span>`;
+                    }
+
+                    optionsHtml += `
+                        <div class="p-3 rounded-xl border text-xs sm:text-sm flex flex-wrap items-center gap-2.5 ${rowStyle}">
+                            <span class="w-6 h-6 rounded-lg bg-white border border-current/20 flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="flex-grow">${optText}</span>
+                            ${marker}
+                        </div>
+                    `;
+                });
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl p-5 sm:p-7 border ${cardBorder} shadow-xs space-y-4`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-atelier-espresso text-white text-xs font-bold">No. ${idx + 1}</span>
+                            <span class="text-xs font-semibold text-atelier-mocha">${q.category}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+
+                    <p class="text-sm sm:text-base font-bold text-atelier-espresso leading-relaxed">
+                        ${q.question}
+                    </p>
+
+                    <div class="space-y-2">
+                        ${optionsHtml}
+                    </div>
+
+                    <div class="bg-atelier-cream/70 rounded-2xl p-4 stitch-border text-xs sm:text-sm text-atelier-espresso leading-relaxed">
+                        <span class="font-bold text-atelier-mocha block mb-1">
+                            <i class="fa-solid fa-lightbulb mr-1"></i> Analisis & Pembahasan Teknis:
+                        </span>
+                        ${q.explanation}
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        window.filterReview = function(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.className = 'filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-atelier-espresso text-white cursor-pointer transition';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-atelier-sand text-atelier-espresso hover:bg-atelier-cream cursor-pointer transition';
+                }
+            });
+            renderReviewList(type);
+        };
+
+        // Ulangi Kuis
+        btnRestart.addEventListener('click', () => {
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            initQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        btnBackHomeFromResult.addEventListener('click', () => {
+            resultScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            switchLoginTab('student');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /**
+         * 4. Logika Dashboard Guru (Monitoring Real-time, Detail Jawaban, Ekspor CSV)
+         */
+        const tdSearchInput = document.getElementById('td-search-input');
+        const tdStatusFilter = document.getElementById('td-status-filter');
+        const tdTableBody = document.getElementById('td-table-body');
+        const tdEmptyState = document.getElementById('td-empty-state');
+
+        const teacherDetailModal = document.getElementById('teacher-detail-modal');
+        const btnCloseDetailModal = document.getElementById('btn-close-detail-modal');
+        const modalStudentTitle = document.getElementById('modal-student-title');
+        const modalStudentSubtitle = document.getElementById('modal-student-subtitle');
+        const modalDetailBody = document.getElementById('modal-detail-body');
+
+        const btnExportCsv = document.getElementById('btn-export-csv');
+        const btnOpenClearModal = document.getElementById('btn-open-clear-modal');
+        const clearDataModal = document.getElementById('clear-data-modal');
+        const btnCancelClear = document.getElementById('btn-cancel-clear');
+        const btnConfirmClear = document.getElementById('btn-confirm-clear');
+
+        function renderTeacherDashboard() {
+            const total = allSubmissions.length;
+            document.getElementById('td-total-students').textContent = total;
+
+            if (total === 0) {
+                document.getElementById('td-avg-score').textContent = '0';
+                document.getElementById('td-max-score').textContent = '0';
+                document.getElementById('td-top-student').textContent = 'Belum ada data';
+                document.getElementById('td-passed-count').textContent = '0';
+                document.getElementById('td-unpassed-info').textContent = 'Belum tuntas: 0 murid';
+            } else {
+                const sumScore = allSubmissions.reduce((acc, item) => acc + Number(item.score || 0), 0);
+                const avgScore = (sumScore / total).toFixed(1);
+                document.getElementById('td-avg-score').textContent = avgScore;
+
+                let maxItem = allSubmissions[0];
+                allSubmissions.forEach(item => {
+                    if (Number(item.score) > Number(maxItem.score)) maxItem = item;
+                });
+                document.getElementById('td-max-score').textContent = maxItem.score;
+                document.getElementById('td-top-student').textContent = `${maxItem.name} (Absen ${maxItem.absen})`;
+
+                const passedCount = allSubmissions.filter(item => Number(item.score) >= 75).length;
+                const unpassedCount = total - passedCount;
+                document.getElementById('td-passed-count').textContent = passedCount;
+                document.getElementById('td-unpassed-info').textContent = `Belum tuntas: ${unpassedCount} murid`;
+            }
+
+            // Terapkan Pencarian & Filter Status
+            const query = (tdSearchInput.value || '').toLowerCase().trim();
+            const statusFilter = tdStatusFilter.value;
+
+            const filtered = allSubmissions.filter(item => {
+                const matchSearch = item.name.toLowerCase().includes(query) || String(item.absen).includes(query);
+                const passed = Number(item.score) >= 75;
+                if (statusFilter === 'passed' && !passed) return false;
+                if (statusFilter === 'failed' && passed) return false;
+                return matchSearch;
+            });
+
+            tdTableBody.innerHTML = '';
+            if (filtered.length === 0) {
+                tdEmptyState.classList.remove('hidden');
+            } else {
+                tdEmptyState.classList.add('hidden');
+                filtered.forEach((item, index) => {
+                    const passed = Number(item.score) >= 75;
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-atelier-bg/70 transition';
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-4 text-center font-bold text-atelier-espresso">${item.absen}</td>
+                        <td class="py-3.5 px-4">
+                            <p class="font-bold text-atelier-espresso">${item.name}</p>
+                            <p class="text-[11px] text-atelier-muted md:hidden">${item.dateStr || '-'}</p>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs text-atelier-muted hidden md:table-cell">${item.dateStr || '-'}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="text-emerald-700 font-bold">${item.correctCount}</span> / 
+                            <span class="text-rose-700 font-bold">${item.wrongCount + (item.unansweredCount || 0)}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="font-serif text-base sm:text-lg font-bold ${passed ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${item.score}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            ${passed 
+                                ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold"><i class="fa-solid fa-check"></i> Tuntas</span>'
+                                : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold"><i class="fa-solid fa-xmark"></i> Belum Tuntas</span>'
+                            }
+                        </td>
+                        <td class="py-3.5 px-4 text-center no-print">
+                            <button type="button" data-sub-idx="${index}"
+                                class="btn-view-student-detail px-3 py-1.5 rounded-xl bg-atelier-cream hover:bg-atelier-espresso hover:text-white text-atelier-espresso border border-atelier-sand text-xs font-bold transition cursor-pointer">
+                                Detail Jawaban
+                            </button>
+                        </td>
+                    `;
+                    tdTableBody.appendChild(tr);
+                });
+
+                // Pasang event listener untuk tombol detail jawaban
+                document.querySelectorAll('.btn-view-student-detail').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.subIdx, 10);
+                        openStudentDetailModal(filtered[idx]);
+                    });
+                });
+            }
+        }
+
+        tdSearchInput.addEventListener('input', renderTeacherDashboard);
+        tdStatusFilter.addEventListener('change', renderTeacherDashboard);
+
+        function openStudentDetailModal(studentRecord) {
+            if (!studentRecord) return;
+            modalStudentTitle.textContent = `${studentRecord.name} — Absen ${studentRecord.absen} (${studentRecord.classInfo})`;
+            modalStudentSubtitle.textContent = `Nilai Akhir: ${studentRecord.score} | Benar: ${studentRecord.correctCount} | Salah: ${studentRecord.wrongCount} | Kosong: ${studentRecord.unansweredCount || 0} | Waktu: ${studentRecord.dateStr}`;
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            modalDetailBody.innerHTML = '';
+
+            const answersArr = studentRecord.answers || [];
+            quizQuestions.forEach((q, idx) => {
+                const ans = answersArr[idx] !== undefined ? answersArr[idx] : null;
+                const isCorrect = ans === q.correct;
+                const ansText = ans !== null ? `${letters[ans]}. ${q.options[ans]}` : 'Tidak dijawab (Kosong)';
+                const keyText = `${letters[q.correct]}. ${q.options[q.correct]}`;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `p-4 rounded-2xl bg-white border ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} space-y-1.5`;
+                itemDiv.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-atelier-mocha">Soal No. ${idx + 1} • ${q.category}</span>
+                        ${isCorrect 
+                            ? '<span class="text-xs font-bold text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i>Benar</span>'
+                            : '<span class="text-xs font-bold text-rose-700"><i class="fa-solid fa-circle-xmark mr-1"></i>Salah / Kosong</span>'
+                        }
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-atelier-espresso">${q.question}</p>
+                    <div class="text-xs pt-1 space-y-1">
+                        <p class="${isCorrect ? 'text-emerald-800' : 'text-rose-700'}">
+                            <strong>Jawaban Murid:</strong> ${ansText}
+                        </p>
+                        ${!isCorrect ? `<p class="text-emerald-800"><strong>Kunci Jawaban:</strong> ${keyText}</p>` : ''}
+                    </div>
+                `;
+                modalDetailBody.appendChild(itemDiv);
+            });
+
+            teacherDetailModal.classList.remove('hidden');
+        }
+
+        btnCloseDetailModal.addEventListener('click', () => {
+            teacherDetailModal.classList.add('hidden');
+        });
+
+        // Ekspor Rekap ke CSV / Excel
+        btnExportCsv.addEventListener('click', () => {
+            if (allSubmissions.length === 0) return;
+            const headers = ['No Absen', 'Nama Lengkap Murid', 'Kelas', 'Jumlah Benar', 'Jumlah Salah', 'Tidak Dijawab', 'Nilai Akhir', 'Status KKM 75', 'Waktu Selesai'];
+            const rows = allSubmissions.map(item => [
+                item.absen,
+                `"${(item.name || '').replace(/"/g, '""')}"`,
+                `"${item.classInfo || 'XI DPB 2'}"`,
+                item.correctCount,
+                item.wrongCount,
+                item.unansweredCount || 0,
+                item.score,
+                Number(item.score) >= 75 ? 'TUNTAS' : 'BELUM TUNTAS',
+                `"${item.dateStr || ''}"`
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Rekap_Nilai_Remidi_Busana_XI_DPB_2.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+
+        // Manajemen Reset Data
+        btnOpenClearModal.addEventListener('click', () => {
+            clearDataModal.classList.remove('hidden');
+        });
+
+        btnCancelClear.addEventListener('click', () => {
+            clearDataModal.classList.add('hidden');
+        });
+
+        btnConfirmClear.addEventListener('click', async () => {
+            await clearAllSubmissionRecords();
+            clearDataModal.classList.add('hidden');
+        });
+
+        // Jalankan inisialisasi sinkronisasi data saat halaman dimuat
+        initCloudSync();
+    </script>
+</body>
+</html>
